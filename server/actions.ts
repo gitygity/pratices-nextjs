@@ -1,5 +1,6 @@
 'use server'
 
+import { getProductsByPage } from "@/server/dal"
 import { PRODUCTS } from "@/lib/constants"
 import { ProductItem } from "@/lib/types"
 
@@ -23,4 +24,12 @@ export async function getProductsBySearch(phrase: string): Promise<ProductItem[]
         }, 2000)
 
     } )
+}
+
+
+
+
+export async function loadMoreProducts(page: number, pageSize: number) {
+    const res=  await getProductsByPage(page, pageSize)
+    return res
 }

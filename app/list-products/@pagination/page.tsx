@@ -18,7 +18,7 @@ export default async function PaginationPage({searchParams}:PaginationPageProps)
         <div className="bg-amber-200 w-full">
             <p>this is paginate page</p>
             <Suspense fallback={<div>...loading with suspense</div>}>
-                    <ProductList pageNumber={currentPage} pageSize={pageSize}/>
+                    <ProductList pageNumber={+currentPage} pageSize={pageSize}/>
             </Suspense>
                 <PaginationControls currentPage={Number(currentPage)} pageSize={pageSize} total={total}/>
         </div>
